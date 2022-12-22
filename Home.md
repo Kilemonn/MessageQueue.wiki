@@ -27,6 +27,10 @@ An example response payload returned when a `QueueMessage` is created:
 }
 ```
 
+`$.queueType` and `$.message.type` are the same value which indicates the "sub-queue" identifier that this message was created in.
 
+`$.message.uuid` can either be provided or generated, if provided in the creation payload it will be retained, otherwise the generated UUID will be generated and returned in the response.
 
+`$.message.payload` is a custom object that can be provided with whatever structure you wish. In this example its an object with `String`, `Int` and `Boolean` values.
 
+`$.message.assignedTo` is indicating whether this message is "marked or being used" by an entity. This can be used to determine the state of the message and to resolve any special cases. For example, if the instance which has been assigned this message is no longer available, you may want to find all messages that are assigned to the arbitrary value and release the messages, or remove them if applicable. Otherwise the messages cannot be directly claimed by other instances via the `/next` endpoint.
