@@ -10,10 +10,12 @@ The MultiQueue also allows messages to be "assigned" but not consumed (incase th
 
 ## Payload Overview
 
+### QueueMessage Response Payload
 An example response payload returned when a `QueueMessage` is created:
 ```json
 {
     "queueType": "test",
+    "correlationId": "47716ebb-e609-45c9-8d9e-30e6ba7732bd",
     "message": {
         "payload": {
             "property": "a test2",
@@ -34,3 +36,21 @@ An example response payload returned when a `QueueMessage` is created:
 `$.message.payload` is a custom object that can be provided with whatever structure you wish. In this example its an object with `String`, `Int` and `Boolean` values.
 
 `$.message.assignedTo` is indicating whether this message is "marked or being used" by an entity. This can be used to determine the state of the message and to resolve any special cases. For example, if the instance which has been assigned this message is no longer available, you may want to find all messages that are assigned to the arbitrary value and release the messages, or remove them if applicable. Otherwise the messages cannot be directly claimed by other instances via the `/next` endpoint.
+
+### Error Response Payload
+
+When any error response is thrown a response body like the following will be provided to the caller:
+```json
+{
+    "correlationId": "88b59a45-b88a-49c6-9e89-3ed71b3104a9",
+    "message": "Failed to add entry with UUID [86b62477-f70d-4501-a9fb-e4271cce22a8], an entry with the same UUID already exists in queue with type [notification-sms]."
+}
+```
+
+---
+
+## Correlation ID
+
+By default the application will generate and log a UUID specific for each new request. This same UUID will also be returned in success and failure response messages.
+However if you wish you can provide a custom Correlation ID in any request by providing it in as the following header value `X-Correlation-Id`.
+
