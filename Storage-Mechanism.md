@@ -12,7 +12,7 @@ Below is a list of the different storage mechanisms and sample configuration.
 
 The `In-Memory` configuration is the default and requires no further configuration.
 
-### Example (Optional):
+### In-Memory Configuration Example (Optional):
 ```yaml
 environment:
  - MULTI_QUEUE_TYPE=IN_MEMORY
@@ -77,7 +77,7 @@ This is the password used to access the database at the configured endpoint.
 
 ---
 
-### Example (PostgreSQL):
+### SQL Configuration Example (PostgreSQL):
 ```yaml
 environment:
  - MULTI_QUEUE_TYPE=SQL
@@ -151,7 +151,7 @@ This is **REQUIRED** when `REDIS_USE_SENTINELS` is set to `true`. Is used to ind
 
 ---
 
-### Example:
+### Redis Configuration Example (Sentinel):
 
 An example of `Redis` configuration environment variables is below:
 ```yaml
@@ -224,7 +224,8 @@ The whole url can be provided in the following format: `mongodb://<username>:<pa
 
 ---
 
-### Example:
+### Mongo Configuration Example:
+
 ***Note:** the use of `?authSource=admin` is to allow you to get up and running quickly, properly secured credentials and a non-admin account should always be used.*
 
 ```yaml
