@@ -2,7 +2,7 @@
 
 Although there is no MessageQueue specific configuration that needs to be applied to enable HTTPS for the application. This is an example of how you can enable HTTPS for a spring application.
 
-## Enabling HTTPS Example
+---
 
 By default, the `MessageQueue` does not have HTTPS enabled and is exposed on port `8080`.
 
@@ -12,8 +12,7 @@ When extending this image you want to add your own SSL certificate into the cont
 
 Below is an example Dockerfile that you could use to generate a self-signed certificate.
 
-
-### Dockerfile Configuration:
+## Dockerfile Configuration:
 ```bash
 FROM kilemon/message-queue:latest
 
@@ -25,7 +24,7 @@ EXPOSE 8443
 ENTRYPOINT ["java", "-jar", "messagequeue.jar"]
 ```
 
-### Docker-Compose Configuration:
+## Docker-Compose Configuration:
 Using docker compose you can reference and build this Dockerfile and pass in the appropriate parameters to enable HTTP on the `MessageQueue` application:
 - server.port - *NOTE: The port set here must match the health check port below and the exposed port from the Dockerfile*
 - server.ssl.enabled
