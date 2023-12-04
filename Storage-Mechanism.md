@@ -1,9 +1,10 @@
 # Storage Mechanism
 
-Below is a list of the different storage mechanism's and sample configuration.
 The storage mechanism is a storage entity that will be used to hold and store the QueueMessages. There are specific performance benefits when using some over others which will be formalised in future.
 
-The MessageQueue's storage mechanism is controlled by one main environment variable `MULTI_QUEUE_TYPE`. Depending on which storage mechanism is selected more environmental pproperties will be required. If no value is provided, the default storage mechanism is `IN_MEMORY` which stores messages in the application memory meaning all messages will be lost when the MessageQueue is stopped.
+The MessageQueue's storage mechanism is controlled by one main environment variable `MULTI_QUEUE_TYPE`. Depending on which storage mechanism is selected, more environmental properties will be required. If no value is provided for this property, the default storage mechanism is `IN_MEMORY` which stores messages in the application memory meaning all messages will be lost when the MessageQueue is stopped.
+
+Below is a list of the different storage mechanisms and sample configuration.
 
 *Please reach out if there are any new database technologies that this should support.*
 
@@ -11,11 +12,14 @@ The MessageQueue's storage mechanism is controlled by one main environment varia
 
 The `In-Memory` configuration is the default and requires no further configuration.
 
-If you really like you can provide an environment variable to the application to explicitly set the application into `In-Memory` mode: `MULTI_QUEUE_TYPE=IN_MEMORY`.
+### Example (Optional):
+```yaml
+environment:
+ - MULTI_QUEUE_TYPE=IN_MEMORY
+```
 
 ## SQL Database
 
-The `SQL` mechanism requires some configuration too similarly to `Redis`.
 To set the application into `SQL` mode you need to provide the following environment variable with the appropriate value: `MULTI_QUEUE_TYPE=SQL`.
 
 The two formally supported databases are:
@@ -26,16 +30,17 @@ The two formally supported databases are:
 
 ### SQL Environment Properties
 
-Below are the required properties for `SQL` configuration.
+Below are the *required* properties for `SQL` configuration.
 
 ---
 
 #### spring.jpa.hibernate.ddl-auto
 
-Depending on your setup this is probably required initially but may change based on your usage needs. Since the application uses Hibernate to create and generate the database structure.
-If the structure is not initialised, I recommend setting this property to `create` (E.g. `spring.jpa.hibernate.ddl-auto=create`).
+***This property is optional***.
 
-Please refer to https://docs.spring.io/spring-boot/docs/1.1.0.M1/reference/html/howto-database-initialization.html#howto-initialize-a-database-using-hibernate
+Depending on your setup this *may be required*. Please refer to https://docs.spring.io/spring-boot/docs/1.1.0.M1/reference/html/howto-database-initialization.html#howto-initialize-a-database-using-hibernate around how this property is used and how Hibernate is used to create and generate the database structure.
+
+Assuming you are not manually creating and maintaining the database message structure, I recommend setting this property to `create` (E.g. `spring.jpa.hibernate.ddl-auto=create`).
 
 ---
 
@@ -87,9 +92,10 @@ environment:
 
 ### Redis
 
-The `Redis` setup requires some additional environmental configuration.
-Firstly to set the application into `Redis` mode you need to provide the following environment variable with the appropriate value: `MULTI_QUEUE_TYPE=REDIS`.
+To set the application into `Redis` mode you need to provide the following environment variable with the appropriate value: `MULTI_QUEUE_TYPE=REDIS`.
 Once this is set you will need to provide further environment variable in order to correctly configure the redis standalone or sentinel configuration (depending on your setup).
+
+The MessageQueue supports both `standalone` and `sentinel` Redis configurations.
 
 ### Redis Environment Properties
 
@@ -99,6 +105,8 @@ Below are the optional and required properties for the `Redis` configuration.
 
 #### REDIS_USE_SENTINELS
 
+***This property is optional***.
+
 By default, this property is set to `false` (defaulting to direct connection to a single Redis instance).
 
 This flag indicates whether the `MultiQueue` should connect directly to the redis instance or connect via one or more sentinel instances.
@@ -107,6 +115,8 @@ If set to `true` the `MultiQueue` will create a sentinel pool connection instead
 ---
 
 #### REDIS_PREFIX
+
+***This property is optional***.
 
 By default, this property is set to `""` the application will apply no prefix.
 
@@ -120,17 +130,21 @@ Using the same scenario if the prefix is `prefix` then the prefix and entry key 
 
 #### REDIS_ENDPOINT
 
+***This property is required***.
+
 By default, this property is set to `127.0.0.1` (the application will auto append the default redis port if it is not defined).
 
 The input endpoint string which is used for both standalone and the sentinel redis configurations.
 This supports a comma separated list or single definition of a redis endpoint in the following formats:
 `<endpoint>:<port>,<endpoint2>:<port2>,<endpoint3>`.
 
-If you are using standalone and provide multiple endpoints, only the first will be used.
+If you are using standalone and provide multiple endpoints, only the first endpoint in the comma separated list will be used.
 
 ---
 
 #### REDIS_MASTER_NAME
+
+***This property is optional***.
 
 By default, this property is set to `mymaster`.
 This is **REQUIRED** when `REDIS_USE_SENTINELS` is set to `true`. Is used to indicate the name of the redis master instance.
@@ -164,7 +178,7 @@ Or you can provide all together in a single property: `spring.data.mongodb.uri`.
 
 #### spring.data.mongodb.host
 
-***This property is required unless `spring.data.mongodb.uri` is provided***.
+***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
 This is the host that the mongo DB is accessible from.
 
@@ -172,7 +186,7 @@ This is the host that the mongo DB is accessible from.
 
 #### spring.data.mongodb.database
 
-***This property is required unless `spring.data.mongodb.uri` is provided***.
+***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
 This is the database that should be connected to and where the related documents will be created.
 
@@ -180,7 +194,7 @@ This is the database that should be connected to and where the related documents
 
 #### spring.data.mongodb.username
 
-***This property is required unless `spring.data.mongodb.uri` is provided***.
+***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
 This is the username/account name used to access the database at the configured endpoint.
 
@@ -188,7 +202,7 @@ This is the username/account name used to access the database at the configured 
 
 #### spring.data.mongodb.password
 
-***This property is required unless `spring.data.mongodb.uri` is provided***.
+***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
 This is the password used to access the database at the configured endpoint.
 
@@ -196,7 +210,7 @@ This is the password used to access the database at the configured endpoint.
 
 #### spring.data.mongodb.port
 
-***This property is required unless `spring.data.mongodb.uri` is provided***.
+***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
 The port that the mongo db has exposed.
 
@@ -204,7 +218,7 @@ The port that the mongo db has exposed.
 
 #### spring.data.mongodb.uri
 
-***This property is required unless the above properties are already provided***.
+***This property is required, unless the above properties are already provided***.
 
 The whole url can be provided in the following format: `mongodb://<username>:<password>@<host>:<port>/<database>` for example: `mongodb://root:password@localhost:27107/messagequeue`.
 
