@@ -28,12 +28,16 @@ The two formally supported databases are:
 
 Below are the required properties for `SQL` configuration.
 
+---
+
 #### spring.jpa.hibernate.ddl-auto
 
 Depending on your setup this is probably required initially but may change based on your usage needs. Since the application uses Hibernate to create and generate the database structure.
 If the structure is not initialised, I recommend setting this property to `create` (E.g. `spring.jpa.hibernate.ddl-auto=create`).
 
 Please refer to https://docs.spring.io/spring-boot/docs/1.1.0.M1/reference/html/howto-database-initialization.html#howto-initialize-a-database-using-hibernate
+
+---
 
 #### spring.autoconfigure.exclude
 
@@ -42,11 +46,15 @@ Please refer to https://docs.spring.io/spring-boot/docs/1.1.0.M1/reference/html/
 Just providing `spring.autoconfigure.exclude=` as one of the environment variables is required to force JPA to initialise correctly. 
 By default, it is suppressed to allow of more stream lined configuration of the other mechanisms.
 
+---
+
 #### spring.datasource.url
 
 ***This property is required***.
 
 This defines the database connection string that the application should connect to. E.g: `jdbc:mysql://localhost:3306/message-queue`
+
+---
 
 #### spring.datasource.username
 
@@ -54,11 +62,15 @@ This defines the database connection string that the application should connect 
 
 This is the username/account name used to access the database at the configured endpoint.
 
+---
+
 #### spring.datasource.password
 
 ***This property is required***.
 
 This is the password used to access the database at the configured endpoint.
+
+---
 
 ### Example (PostgreSQL):
 ```yaml
@@ -83,12 +95,16 @@ Once this is set you will need to provide further environment variable in order 
 
 Below are the optional and required properties for the `Redis` configuration.
 
+---
+
 #### REDIS_USE_SENTINELS
 
 By default, this property is set to `false` (defaulting to direct connection to a single Redis instance).
 
 This flag indicates whether the `MultiQueue` should connect directly to the redis instance or connect via one or more sentinel instances.
 If set to `true` the `MultiQueue` will create a sentinel pool connection instead of a direct connection to a single redis node.
+
+---
 
 #### REDIS_PREFIX
 
@@ -100,6 +116,8 @@ The defined value will be used as a prefix used for all redis entry keys that th
 E.g. if the initial value for the redis entry key is `my-key` and no prefix is defined the entries would be stored under `my-key`.
 Using the same scenario if the prefix is `prefix` then the prefix and entry key will be concatenated and the resultant key would be `prefixmy-key`.
 
+---
+
 #### REDIS_ENDPOINT
 
 By default, this property is set to `127.0.0.1` (the application will auto append the default redis port if it is not defined).
@@ -110,10 +128,14 @@ This supports a comma separated list or single definition of a redis endpoint in
 
 If you are using standalone and provide multiple endpoints, only the first will be used.
 
+---
+
 #### REDIS_MASTER_NAME
 
 By default, this property is set to `mymaster`.
 This is **REQUIRED** when `REDIS_USE_SENTINELS` is set to `true`. Is used to indicate the name of the redis master instance.
+
+---
 
 ### Example:
 
@@ -138,11 +160,15 @@ The application can be set into `MONGO` mode to interface with a NoSQL database.
 You can either specify all properties individually via, `spring.data.mongodb.host`, `spring.data.mongodb.port`, `spring.data.mongodb.database`, `spring.data.mongodb.username`, `spring.data.mongodb.password`.
 Or you can provide all together in a single property: `spring.data.mongodb.uri`.
 
+---
+
 #### spring.data.mongodb.host
 
 ***This property is required unless `spring.data.mongodb.uri` is provided***.
 
 This is the host that the mongo DB is accessible from.
+
+---
 
 #### spring.data.mongodb.database
 
@@ -150,11 +176,15 @@ This is the host that the mongo DB is accessible from.
 
 This is the database that should be connected to and where the related documents will be created.
 
+---
+
 #### spring.data.mongodb.username
 
 ***This property is required unless `spring.data.mongodb.uri` is provided***.
 
 This is the username/account name used to access the database at the configured endpoint.
+
+---
 
 #### spring.data.mongodb.password
 
@@ -162,17 +192,23 @@ This is the username/account name used to access the database at the configured 
 
 This is the password used to access the database at the configured endpoint.
 
+---
+
 #### spring.data.mongodb.port
 
 ***This property is required unless `spring.data.mongodb.uri` is provided***.
 
 The port that the mongo db has exposed.
 
+---
+
 #### spring.data.mongodb.uri
 
 ***This property is required unless the above properties are already provided***.
 
 The whole url can be provided in the following format: `mongodb://<username>:<password>@<host>:<port>/<database>` for example: `mongodb://root:password@localhost:27107/messagequeue`.
+
+---
 
 ### Example:
 ***Note:** the use of `?authSource=admin` is to allow you to get up and running quickly, properly secured credentials and a non-admin account should always be used.*
@@ -182,4 +218,3 @@ environment:
 - MULTI_QUEUE_TYPE=MONGO
 - spring.data.mongodb.uri=mongodb://root:password@mongo:27017/messagequeue?authSource=admin
 ```
-s
