@@ -1,6 +1,8 @@
 # MessageQueue
 
-*`MessageQueue` and `MultiQueue` are used interchangeably and are both referring to the application.*
+### Glossary
+- *`MessageQueue` and `MultiQueue` are used interchangeably and are both referring to the application.*
+- *`queueType` and `subQueue` are used interchangeably and are both referring to one of the individual queues within the multi queue.*
 
 ## Application Overview
 
