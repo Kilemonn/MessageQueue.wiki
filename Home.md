@@ -7,6 +7,11 @@
 ## Application Overview
 
 The MessageQueue application provides a REST API to interact with multiple message queues via a single application. Each of these are "sub-queues" are separate from one another and within the code and REST API this is referred to as the "queue type" or "type".
+
+The application is comprised of two main settings, the [[Storage Mechanism|Storage-Mechanism]] and the [[Restriction Mode|Restriction-Mode]] both are used together to control where messages are stored and how the MessageQueue can be interacted with.
+
+### Interacting with the MessageQueue
+
 You need to always specify the "type" when interacting with the application so that it understands what "sub-queue" you wish to interact with. There are some exceptions such as the UUID search which will search the whole MultiQueue.
 The MultiQueue also allows messages to be "assigned" but not consumed (incase the processing application fails so that the message is not lost). The best way to explain this is probably with an example of the common payload used when interacting with the REST endpoints.
 

@@ -1,4 +1,4 @@
-# Storage Mechanisms
+# Storage Mechanism
 
 Below is a list of the different storage mechanism's and sample configuration.
 The storage mechanism is a storage entity that will be used to hold and store the QueueMessages. There are specific performance benefits when using some over others which will be formalised in future.
