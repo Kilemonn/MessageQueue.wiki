@@ -34,7 +34,7 @@ Below are the *required* properties for `SQL` configuration.
 
 ---
 
-#### spring.jpa.hibernate.ddl-auto
+#### spring.jpa.hibernate.ddl-auto - string
 
 ***This property is optional***.
 
@@ -53,7 +53,7 @@ By default, it is suppressed to allow of more stream lined configuration of the 
 
 ---
 
-#### spring.datasource.url
+#### spring.datasource.url - string
 
 ***This property is required***.
 
@@ -61,7 +61,7 @@ This defines the database connection string that the application should connect 
 
 ---
 
-#### spring.datasource.username
+#### spring.datasource.username - string
 
 ***This property is required***.
 
@@ -69,7 +69,7 @@ This is the username/account name used to access the database at the configured 
 
 ---
 
-#### spring.datasource.password
+#### spring.datasource.password - string
 
 ***This property is required***.
 
@@ -103,18 +103,18 @@ Below are the optional and required properties for the `Redis` configuration.
 
 ---
 
-#### REDIS_USE_SENTINELS
+#### REDIS_USE_SENTINELS - boolean
 
 ***This property is optional***.
 
-By default, this property is set to `false` (defaulting to direct connection to a single Redis instance).
+By default, this property is set to `false` (defaulting to direct connection to a single-instance/standalone Redis instance).
 
 This flag indicates whether the `MultiQueue` should connect directly to the redis instance or connect via one or more sentinel instances.
 If set to `true` the `MultiQueue` will create a sentinel pool connection instead of a direct connection to a single redis node.
 
 ---
 
-#### REDIS_PREFIX
+#### REDIS_PREFIX - string
 
 ***This property is optional***.
 
@@ -128,7 +128,7 @@ Using the same scenario if the prefix is `prefix` then the prefix and entry key 
 
 ---
 
-#### REDIS_ENDPOINT
+#### REDIS_ENDPOINT - string
 
 ***This property is required***.
 
@@ -142,7 +142,7 @@ If you are using standalone and provide multiple endpoints, only the first endpo
 
 ---
 
-#### REDIS_MASTER_NAME
+#### REDIS_MASTER_NAME - string
 
 ***This property is optional***.
 
@@ -176,7 +176,7 @@ Or you can provide all together in a single property: `spring.data.mongodb.uri`.
 
 ---
 
-#### spring.data.mongodb.host
+#### spring.data.mongodb.host - string
 
 ***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
@@ -184,7 +184,7 @@ This is the host that the mongo DB is accessible from.
 
 ---
 
-#### spring.data.mongodb.database
+#### spring.data.mongodb.database - string
 
 ***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
@@ -192,7 +192,7 @@ This is the database that should be connected to and where the related documents
 
 ---
 
-#### spring.data.mongodb.username
+#### spring.data.mongodb.username - string
 
 ***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
@@ -200,7 +200,7 @@ This is the username/account name used to access the database at the configured 
 
 ---
 
-#### spring.data.mongodb.password
+#### spring.data.mongodb.password - string
 
 ***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
@@ -208,7 +208,7 @@ This is the password used to access the database at the configured endpoint.
 
 ---
 
-#### spring.data.mongodb.port
+#### spring.data.mongodb.port - number
 
 ***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
@@ -216,7 +216,7 @@ The port that the mongo db has exposed.
 
 ---
 
-#### spring.data.mongodb.uri
+#### spring.data.mongodb.uri - string
 
 ***This property is required, unless the above properties are already provided***.
 
