@@ -2,7 +2,9 @@
 
 The storage medium is a storage entity that will be used to hold and store the QueueMessages. There are specific performance benefits when using some over others which will be formalised in future.
 
-The MessageQueue's storage medium is controlled by one main environment variable `message-queue.storage-medium`. Prior to version `0.3.0` please use `MULTI_QUEUE_TYPE` Depending on which storage medium is selected, more environmental properties will be required. If no value is provided for this property, the default storage medium is `IN_MEMORY` which stores messages in the application memory meaning all messages will be lost when the MessageQueue is stopped.
+The MessageQueue's storage medium is controlled by one main environment variable `message-queue.storage-medium`. *Prior to version `0.3.0` please use `MULTI_QUEUE_TYPE`.*
+
+Depending on which storage medium is selected, more environmental properties will be required. If no value is provided for this property, the default storage medium is `IN_MEMORY` which stores messages in the application memory meaning all messages will be lost when the MessageQueue is stopped.
 
 Below is a list of the different storage mediums and sample configuration.
 
