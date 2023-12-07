@@ -2,7 +2,6 @@
 
 ### Glossary
 - *`MessageQueue` and `MultiQueue` are used interchangeably and are both referring to the application.*
-- *`queueType` and `subQueue` are used interchangeably and are both referring to one of the individual queues within the multi queue.*
 
 ## Application Overview
 
@@ -12,7 +11,7 @@ The application is comprised of two main settings, the [[Storage Mediums|Storage
 
 ### Interacting with the MessageQueue
 
-You need to always specify the "type" when interacting with the application so that it understands what "sub-queue" you wish to interact with. There are some exceptions such as the UUID search which will search the whole MultiQueue.
+You need to always specify the `subQueue` when interacting with the application so that it understands which sub-queue you wish to interact with. There are some exceptions such as the UUID search which will search the whole MultiQueue.
 The MultiQueue also allows messages to be "assigned" but not consumed (incase the processing application fails so that the message is not lost). The best way to explain this is probably with an example of the common payload used when interacting with the REST endpoints.
 
 ## Payload Overview
@@ -22,7 +21,7 @@ The MultiQueue also allows messages to be "assigned" but not consumed (incase th
 An example response payload returned when a `QueueMessage` is created:
 ```json
 {
-    "queueType": "test",
+    "subQueue": "test",
     "correlationId": "47716ebb-e609-45c9-8d9e-30e6ba7732bd",
     "message": {
         "payload": {
@@ -30,18 +29,18 @@ An example response payload returned when a `QueueMessage` is created:
             "id": 123,
             "is_ok": true
         },
-        "type": "test",
+        "subQueue": "test",
         "assignedTo": null,
         "uuid": "2e24b00b-328f-4972-82e6-a0480ad823f8"
     }
 }
 ```
 
-`$.queueType` and `$.message.type` are the same value which indicates the "sub-queue" identifier that this message was created in.
+`$.subQueue` and `$.message.subQueue` are the same value which indicates the "sub-queue" identifier that this message was created in.
 
 `$.message.uuid` can either be provided or generated, if provided in the creation payload it will be retained, otherwise the generated UUID will be generated and returned in the response.
 
-`$.message.payload` is a custom object that can be provided with whatever structure you wish. In this example its an object with `String`, `Int` and `Boolean` values.
+`$.message.payload` is a custom object that can be provided with whatever structure you wish. In this example its an object with `btring`, `int` and `boolean` values.
 
 `$.message.assignedTo` is indicating whether this message is "marked or being used" by an entity. This can be used to determine the state of the message and to resolve any special cases. For example, if the instance which has been assigned this message is no longer available, you may want to find all messages that are assigned to the arbitrary value and release the messages, or remove them if applicable. Otherwise the messages cannot be directly claimed by other instances via the `/next` endpoint.
 
