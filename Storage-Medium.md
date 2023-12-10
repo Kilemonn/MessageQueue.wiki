@@ -1,5 +1,3 @@
-# Storage Mediums
-
 The storage medium is a storage entity that will be used to hold and store the QueueMessages. There are specific performance benefits when using some over others which will be formalised in future.
 
 The MessageQueue's storage medium is controlled by one main environment variable `message-queue.storage-medium`. *Prior to version `0.3.0` please use `MULTI_QUEUE_TYPE`.*
@@ -10,7 +8,7 @@ Below is a list of the different storage mediums and sample configuration.
 
 *Please reach out if there are any new database technologies that this should support.*
 
-## In-Memory
+# In-Memory
 
 The `In-Memory` configuration is the default and requires no further configuration.
 
@@ -20,7 +18,7 @@ environment:
  - message-queue.storage-medium=IN_MEMORY
 ```
 
-## SQL Database
+# SQL Database
 
 To set the application into `SQL` mode you need to provide the following environment variable with the appropriate value: `message-queue.storage-medium=SQL`.
 
@@ -30,13 +28,13 @@ The two formally supported databases are:
 
 *Using another database may encounter issues.*
 
-### SQL Environment Properties
+## SQL Environment Properties
 
 Below are the *required* properties for `SQL` configuration.
 
 ---
 
-#### spring.jpa.hibernate.ddl-auto - string
+### spring.jpa.hibernate.ddl-auto - string
 
 ***This property is optional***.
 
@@ -46,7 +44,7 @@ Assuming you are not manually creating and maintaining the database message stru
 
 ---
 
-#### spring.autoconfigure.exclude - string
+### spring.autoconfigure.exclude - string
 
 ***This property is required***.
 
@@ -55,7 +53,7 @@ By default, it is suppressed to allow of more stream lined configuration of the 
 
 ---
 
-#### spring.datasource.url - string
+### spring.datasource.url - string
 
 ***This property is required***.
 
@@ -63,7 +61,7 @@ This defines the database connection string that the application should connect 
 
 ---
 
-#### spring.datasource.username - string
+### spring.datasource.username - string
 
 ***This property is required***.
 
@@ -71,7 +69,7 @@ This is the username/account name used to access the database at the configured 
 
 ---
 
-#### spring.datasource.password - string
+### spring.datasource.password - string
 
 ***This property is required***.
 
@@ -79,7 +77,7 @@ This is the password used to access the database at the configured endpoint.
 
 ---
 
-### SQL Configuration Example (PostgreSQL):
+## SQL Configuration Example (PostgreSQL):
 ```yaml
 environment:
  - message-queue.storage-medium=SQL
@@ -90,22 +88,22 @@ environment:
  - spring.datasource.password=5up3r5tR0nG!
 ```
 
-## External Cache
+# External Cache
 
-### Redis
+## Redis
 
 To set the application into `Redis` mode you need to provide the following environment variable with the appropriate value: `message-queue.storage-medium=REDIS`.
 Once this is set you will need to provide further environment variable in order to correctly configure the redis standalone or sentinel configuration (depending on your setup).
 
 The MessageQueue supports both `standalone` and `sentinel` Redis configurations.
 
-### Redis Environment Properties
+## Redis Environment Properties
 
 Below are the optional and required properties for the `Redis` configuration.
 
 ---
 
-#### message-queue.redis.sentinel - boolean
+### message-queue.redis.sentinel - boolean
 
 ***This property is optional***.
 
@@ -118,7 +116,7 @@ If set to `true` the `MultiQueue` will create a sentinel pool connection instead
 
 ---
 
-#### message-queue.redis.prefix - string
+### message-queue.redis.prefix - string
 
 ***This property is optional***.
 
@@ -134,7 +132,7 @@ Using the same scenario if the prefix is `prefix` then the prefix and entry key 
 
 ---
 
-#### message-queue.redis.endpoint - string
+### message-queue.redis.endpoint - string
 
 ***This property is required***.
 
@@ -150,7 +148,7 @@ If you are using standalone and provide multiple endpoints, only the first endpo
 
 ---
 
-#### message-queue.redis.master-name - string
+### message-queue.redis.master-name - string
 
 ***This property is optional***.
 
@@ -161,7 +159,7 @@ This is **REQUIRED** when `message-queue.redis.sentinel` is set to `true`. Is us
 
 ---
 
-### Redis Configuration Example (Sentinel):
+## Redis Configuration Example (Sentinel):
 
 An example of `Redis` configuration environment variables is below:
 ```yaml
@@ -173,20 +171,20 @@ environment:
  - message-queue.redis.master-name=not-my-master
 ```
 
-## No-SQL
+# No-SQL
 
-### Mongo DB
+## Mongo DB
 
 The application can be set into `MONGO` mode to interface with a NoSQL database. Similarly to the others you can set the type with `message-queue.storage-medium=MONGO`. 
 
-### NoSQL Environment Properties
+## NoSQL Environment Properties
 
 You can either specify all properties individually via, `spring.data.mongodb.host`, `spring.data.mongodb.port`, `spring.data.mongodb.database`, `spring.data.mongodb.username`, `spring.data.mongodb.password`.
 Or you can provide all together in a single property: `spring.data.mongodb.uri`.
 
 ---
 
-#### spring.data.mongodb.host - string
+### spring.data.mongodb.host - string
 
 ***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
@@ -194,7 +192,7 @@ This is the host that the mongo DB is accessible from.
 
 ---
 
-#### spring.data.mongodb.database - string
+### spring.data.mongodb.database - string
 
 ***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
@@ -202,7 +200,7 @@ This is the database that should be connected to and where the related documents
 
 ---
 
-#### spring.data.mongodb.username - string
+### spring.data.mongodb.username - string
 
 ***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
@@ -210,7 +208,7 @@ This is the username/account name used to access the database at the configured 
 
 ---
 
-#### spring.data.mongodb.password - string
+### spring.data.mongodb.password - string
 
 ***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
@@ -218,7 +216,7 @@ This is the password used to access the database at the configured endpoint.
 
 ---
 
-#### spring.data.mongodb.port - number
+### spring.data.mongodb.port - number
 
 ***This property is required, unless `spring.data.mongodb.uri` is provided***.
 
@@ -226,7 +224,7 @@ The port that the mongo db has exposed.
 
 ---
 
-#### spring.data.mongodb.uri - string
+### spring.data.mongodb.uri - string
 
 ***This property is required, unless the above properties are already provided***.
 
@@ -234,7 +232,7 @@ The whole url can be provided in the following format: `mongodb://<username>:<pa
 
 ---
 
-### Mongo Configuration Example:
+## Mongo Configuration Example:
 
 ***Note:** the use of `?authSource=admin` is to allow you to get up and running quickly, properly secured credentials and a non-admin account should always be used.*
 
