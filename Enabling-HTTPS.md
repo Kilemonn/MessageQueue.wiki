@@ -11,7 +11,7 @@ When extending this image you want to add your own SSL certificate into the cont
 Below is an example Dockerfile that you could use to generate a self-signed certificate.
 
 # Dockerfile Configuration:
-```bash
+```dockerfile
 FROM kilemon/message-queue:latest
 
 # The generated cert will be placed at /messagequeue/keystore.p12 in the container (refer to path in docker compose file).
