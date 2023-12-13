@@ -1,6 +1,6 @@
 Restricted sub-queues is a new featured added in version `0.3.0`.
 
-The application `Restriction Mode` is a way to indicate how the MessageQueue can be interacted with. This property can drive whether credentials need to be created and shared for **all** sub-queues, **some** of the sub-queues or **none**.
+The application `Restriction Mode` is a way to indicate how the MessageQueue can be interacted with. This property can drive whether credentials need to be created and shared for **all** sub-queues, **some** of the sub-queues or **none** of the sub-queues.
 
 When the `Restriction Mode` is set to `NONE` there is no way to restrict access to any of the sub-queues. The entire MessageQueue and all messages stored within it are completely accessible by any caller who can reach the application.
 

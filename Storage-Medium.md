@@ -140,7 +140,7 @@ Using the same scenario if the prefix is `prefix` then the prefix and entry key 
 
 By default, this property is set to `127.0.0.1` (the application will auto append the default redis port if it is not defined).
 
-The input endpoint string which is used for both standalone and the sentinel redis configurations.
+The endpoint string which is used for both standalone and the sentinel redis configurations.
 This supports a comma separated list or single definition of a redis endpoint in the following formats:
 `<endpoint>:<port>,<endpoint2>:<port2>,<endpoint3>`.
 
