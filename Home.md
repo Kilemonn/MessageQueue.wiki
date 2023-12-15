@@ -18,7 +18,6 @@ The MultiQueue also allows messages to be "assigned" but not consumed (incase th
 An example response payload returned when a `QueueMessage` is created:
 ```json
 {
-    "subQueue": "test",
     "correlationId": "47716ebb-e609-45c9-8d9e-30e6ba7732bd",
     "message": {
         "payload": {
@@ -33,7 +32,7 @@ An example response payload returned when a `QueueMessage` is created:
 }
 ```
 
-`$.subQueue` and `$.message.subQueue` are the same value which indicates the "sub-queue" identifier that this message was created in.
+`$.message.subQueue` indicates the "sub-queue" identifier that this message was created in.
 
 `$.message.uuid` can either be provided or generated, if provided in the creation payload it will be retained, otherwise the generated UUID will be generated and returned in the response.
 
