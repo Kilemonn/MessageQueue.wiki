@@ -9,7 +9,7 @@ The application is not responsible for ensuring that all provided `X-Correlation
 
 # Changing Log Levels - Package Level
 
-[Spring - Custom Log Levels] (https://docs.spring.io/spring-boot/docs/2.1.13.RELEASE/reference/html/boot-features-logging.html#boot-features-custom-log-levels)
+[Spring - Custom Log Levels](https://docs.spring.io/spring-boot/docs/2.1.13.RELEASE/reference/html/boot-features-logging.html#boot-features-custom-log-levels)
 
 If you require further logging from the running application you can change logging levels for specific packages via the environment variables, which will inturn be picked up by the application.
 
