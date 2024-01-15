@@ -10,12 +10,36 @@ The most simple scenario to utilise the MessageQueue would be to enqueue events 
 
 Messages can be created via the `POST` - `https://<host-name>/queue/entry` API.
 
-Knowing which subQueue your messages are created in, the application attempting to poll the application can calling `PUT` - `https://<host-name>/queue/next` providing parameters for the `subQueue` and `assignedTo` which will indicate which subQueue the next available and unassigned message should be retrieved from and if it exists who it should be `assigned` to.
+Knowing which subQueue your messages are created in, the applction can be polled by calling `PUT` - `https://<host-name>/queue/next` providing parameters for the `subQueue` and `assignedTo` which will determine which `subQueue` will be scanned for next available and unassigned messages. If a message is available it will be retrieved and `assigned` to the provided identifier then retrieved.
 
-This message is still available in the MessageQueue and can be retrieved by `uuid` (`https://<host-name>/queue/entry/{uuid}`) or other means `https://<host-name>/queue/owned`, `https://<host-name>/queue/all`.
+Once a message is assigned it cannot be retrieved via the `https://<host-name>/queue/next` endpoint as only unassigned messages can be retrieved from here.
+The message is still available in the MessageQueue and can be retrieved by `uuid` (`https://<host-name>/queue/entry/{uuid}`) or other means `https://<host-name>/queue/owned`, `https://<host-name>/queue/all`.
 
-Once the message has been processed properly the polling application can delete this message completely from the MessageQueue via `DELETE` - `https://<host-name>/queue/entry`. Or the message can be retained in the assigned state.
+Once the message has been processed properly the polling application can delete this message completely from the MessageQueue via `DELETE` - `https://<host-name>/queue/entry`. Or the message can be retained in the MultiQueue in the assigned state.
+
+# Retrieving a list of Owners
+
+If for some reason you lose track of some of the owner identifers you can call the `GET` - `https://<host-name>/queue/owner` endpoint to retrieve a mapping of owner (assignee) identifiers and a list of the `subQueue`s that they have assigned messages in.
+
+E.g.
+```json
+{
+  "owner1": [
+    "email-messages"
+  ],
+  "owner2": [
+    "email-messages", "notifications", "background-job-X"
+  ],
+  "owner3": [
+    "background-job-X"
+  ]
+}
+```
+
+After calling this endpoint you want to probably call the `GET` - `https://<host-name>/queue/owned` endpoint with each assignee identifier and `subQueue` to iterate over the owned messages.
 
 # Retrieving Owned Messages
 
-Once found, maybe they need to be released/unassigned.
+There are some scenarios where you may want to know which messages are owned and by which identifiers. Once these messages are found, maybe they need to be released/unassigned or removed from the MuliQueue.
+
+Calling `GET` - `https://<host-name>/queue/owned` will retrieve a list of all messages that are assigned to the provided `assignedTo` identifier and `subQueue` identifier.
