@@ -21,7 +21,7 @@ Once the message has been processed properly the polling application can delete 
 
 If for some reason you lose track of some of the owner identifers you can call the `GET` - `https://<host-name>/queue/owner` endpoint to retrieve a mapping of owner (assignee) identifiers and a list of the `subQueue`s that they have assigned messages in.
 
-E.g.
+Example response:
 ```json
 {
   "owner1": [

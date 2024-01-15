@@ -49,11 +49,3 @@ When any error response is thrown a response body like the following will be pro
     "message": "Failed to add entry with UUID [86b62477-f70d-4501-a9fb-e4271cce22a8], an entry with the same UUID already exists in queue with type [notification-sms]."
 }
 ```
-
----
-
-# Correlation ID
-
-By default the application will generate and log a UUID specific for each new request. This same UUID will also be returned in success and failure response messages.
-However if you wish you can provide a custom Correlation ID in any request by providing it in as the following header value `X-Correlation-Id`.
-
