@@ -25,8 +25,9 @@ To set the application into `SQL` mode you need to provide the following environ
 The two formally supported databases are:
 - PostgreSQL
 - MySQL
+- Microsoft SQL
 
-*Using another database may encounter issues.*
+*Use of other databases may be unstable.*
 
 ## SQL Environment Properties
 
