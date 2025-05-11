@@ -22,10 +22,11 @@ environment:
 
 To set the application into `SQL` mode you need to provide the following environment variable with the appropriate value: `message-queue.storage-medium=SQL`.
 
-The two formally supported databases are:
+The following are the officially supported databases:
 - PostgreSQL
 - MySQL
-- Microsoft SQL
+- Microsoft SQL (as of 3.3.3)
+- SQLite (as of version 3.4.0)
 
 *Use of other databases may be unstable.*
 
