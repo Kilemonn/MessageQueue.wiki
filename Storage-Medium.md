@@ -25,8 +25,8 @@ To set the application into `SQL` mode you need to provide the following environ
 The following are the officially supported databases:
 - PostgreSQL
 - MySQL
-- Microsoft SQL (as of 3.3.3)
-- SQLite (as of version 3.4.0)
+- Microsoft SQL (as of 0.3.3)
+- SQLite (as of version 0.4.0)
 
 *Use of other databases may be unstable.*
 
